@@ -26,7 +26,7 @@
 
 ### Must fix
 
-- [ ] 1. Step 6.1's dependency check uses `integrated_final` / `reduction_final`,
+- [x] 1. Step 6.1's dependency check uses `integrated_final` / `reduction_final`,
       which Step 5.3B creates. After 5.3B, sourcing 6.2A/6.2B skips 6.1 and
       fails on `resolutions` or the missing `clusters_res_*` columns. Make 6.1
       "done" mean the clustering columns exist, and fix the example in

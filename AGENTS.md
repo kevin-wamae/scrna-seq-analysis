@@ -148,9 +148,13 @@ slow steps) or proceed as-is (default); batch and nested auto-sourcing runs
 skip silently (as do steps with no prerequisites at all).
 **When adding a new script**: add one
 row to `DEP_TABLE` (see "HOW TO ADD A NEW STEP" in that file) AND call
-`ensure_dependencies()` at the top — both, not one. `part-6.1` follows this
-(requires `part-3.1` + `part-5.3B`, sentinels `integrated_final` /
-`reduction_final`). Note `FindClusters()` overwrites `seurat_clusters` each
+`ensure_dependencies()` at the top — both, not one. A sentinel must be an
+object the step itself creates, not one a prerequisite already made: `part-6.1`
+(requires `part-3.1` + `part-5.3B`) cannot use `integrated_final`, which 5.3B
+creates, so it has no sentinel and a `ready()` that checks for its
+`clusters_res_*` columns. `dep_satisfied()` falls back to sentinels when
+`ready()` is FALSE, so a step relying on `ready()` must leave `sentinel` empty.
+Note `FindClusters()` overwrites `seurat_clusters` each
 run, so after `part-6.1` downstream code must read the `clusters_res_*`
 columns it writes.
 

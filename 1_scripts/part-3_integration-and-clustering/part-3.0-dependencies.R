@@ -225,7 +225,16 @@ DEP_TABLE <- list(
             "part-3.1-load-libraries-and-configuration.R",
             "part-5.3B-select-best-integration-method.R"
         ),
-        sentinel = c("integrated_final", "reduction_final")
+        # `integrated_final` / `reduction_final` already exist after 5.3B, so
+        # they cannot show that 6.1 ran. "Done" means every `clusters_res_*`
+        # column is on `integrated_final`. No sentinel: dep_satisfied() falls
+        # back to sentinels when ready() is FALSE, which would defeat this.
+        sentinel = character(),
+        ready = function()
+            exists("resolutions", envir = .GlobalEnv, inherits = FALSE) &&
+            exists("integrated_final", envir = .GlobalEnv, inherits = FALSE) &&
+            all(paste0("clusters_res_", resolutions) %in%
+                colnames(integrated_final[[]]))
     ),
     "part-6.2A-view-multiple-resolutions-clustering.R" = list(
         requires = c(
