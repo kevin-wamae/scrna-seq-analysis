@@ -193,6 +193,15 @@ File types follow a strict, readable scheme (lowercase snake_case everywhere):
   are `<sample_id>_qc_filtered.rds` in `filtered_data/<sample_id>/`.
 - After every save, log the path with `cat("→ Saved:", <path>, "\n")`.
 
+## Sensitive data
+
+**This repository contains no participant data.** The only inputs are public NCBI SRA
+accessions (`sample_names.tsv` `sra_id` column) and public 10x matrices. The rules in
+`../../../AGENTS.md` (project-wide) still apply: never print, dump or send row-level
+records; work from `sample_names.tsv`, metadata columns and aggregates only. Cell-level
+metadata (`cell_metadata.csv`) is de-identified by construction but must not be pasted
+into a prompt wholesale.
+
 ## Verification
 - No formal test framework. Syntax-check changed `.R` files:
   `Rscript -e 'invisible(parse(file = "path/to/script.R"))'`
