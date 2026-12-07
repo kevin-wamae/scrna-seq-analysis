@@ -31,7 +31,7 @@ and ends with a milestone-transition summary.
   (the **single source of truth** for sample_id/condition/patient_id/QC thresholds).
 - `3_output/<RUN_ID>/` — `qc_and_filtering/` (plots, filtered_data, metrics) and
   `integration_and_clustering/` (plots, integrated_data, metadata, checkpoints).
-- `3_guide/` — tutorial clippings from ngs101.com that the scripts' commentary
+- `0_guide/` — tutorial clippings from ngs101.com that the scripts' commentary
   is written against: `Part 1 - From FASTQ to Count Matrix.md` (guide 1),
   `Part 2A/2B - Quality Control and Cell Filtering.md` (guide 2A/2B),
   `Part 3 - Integration and Clustering.md` (guide 3). Every script carries a
@@ -217,7 +217,7 @@ into a prompt wholesale.
   "STEP 15" banner aligned to "STEP 6.1", and `clusters_res_*` columns via
   `AddMetaData` (no colname gsub). Kept lean in scope (no added outputs/plots)
   but fully commented, with an interpretation guide and a SUMMARY & PIPELINE
-  MILESTONE TRANSITION matching the 3_guide narrative.
+  MILESTONE TRANSITION matching the 0_guide narrative.
 - `part-6.4` modernized (house-style only): wired into `DEP_TABLE` +
   `ensure_dependencies()` block, "STEP 18" banner aligned to "STEP 6.4",
   `Post_Treatment`→`Periodontitis_Post_Treatment` palette fix, and the two
