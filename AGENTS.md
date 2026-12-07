@@ -23,10 +23,11 @@ and ends with a milestone-transition summary.
   FastMNN) → compare visually + quantitatively → pick best (`part-5.3B`) →
   cluster at multiple resolutions (`part-6.1`) → visualize + evaluate
   resolutions (`part-6.2A`, `part-6.2B`, checkpointed) → load clustering
-  checkpoints (`part-6.3`) → cluster quality (`part-6.4`). Scripts:
-  `part-3.0-install-packages.R`, `part-3.0-dependencies.R`,
+  checkpoints (`part-6.3`) → cluster quality (`part-6.4`) → final-results
+  visualization (`part-6.5`) → save integrated + clustered data (`part-6.6`).
+  Scripts: `part-3.0-install-packages.R`, `part-3.0-dependencies.R`,
   `part-3.1`…`part-5.3B`, `part-6.1`, `part-6.2A`, `part-6.2B`,
-  `part-6.3`, `part-6.4`.
+  `part-6.3`, `part-6.4`, `part-6.5`, `part-6.6`.
 - `2_input/` — `cellranger-matrix-counts/`, and `sample-metadata/sample_names.tsv`
   (the **single source of truth** for sample_id/condition/patient_id/QC thresholds).
 - `3_output/<RUN_ID>/` — `qc_and_filtering/` (plots, filtered_data, metrics) and
