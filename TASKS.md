@@ -31,7 +31,7 @@
       fails on `resolutions` or the missing `clusters_res_*` columns. Make 6.1
       "done" mean the clustering columns exist, and fix the example in
       `AGENTS.md` §9.
-- [ ] 2. Steps 6.5 and 6.6 require 5.3B, which reloads all five integrated
+- [x] 2. Steps 6.5 and 6.6 require 5.3B, which reloads all five integrated
       objects just to get `best_method`, and can pick a different method than
       the one the saved clustered object was built on. Save `best_method` and
       its scores in `07_clustering_metrics` (6.2B), restore them in 6.3, and

@@ -10,10 +10,10 @@
 #   • part-3.1-load-libraries-and-configuration.R — RUN_ID, CHECKPOINT_FORMAT,
 #     N_WORKERS, LOG_STEP, and the output-directory variables
 #     (DATA_OUT_DIR / METADATA_OUT_DIR).
-#   • part-5.3B-select-best-integration-method.R — supplies `best_method` and
-#     `mixing_results`, both reported in the integration summary below.
 #   • part-6.3-load-clustering-checkpoints.R — supplies `integrated_final` with
-#     `seurat_clusters` set, and `optimal_resolution`.
+#     `seurat_clusters` set, `optimal_resolution`, and `best_method` /
+#     `best_method_scores` (reported in the integration summary below), all
+#     from the same checkpoint.
 #   The dependency manager is always re-sourced here (base-R only, cheap) so
 #   the latest DEP_TABLE is loaded on every run; ensure_dependencies() does
 #   nothing if those objects are already in the environment, otherwise it
@@ -24,8 +24,8 @@ source("1_scripts/part-3_integration-and-clustering/part-3.0-dependencies.R")
 ensure_dependencies(step = "part-6.6-save-clustered-and-integrated-data.R")
 
 # NOTE: Requires Step 6.3 to have loaded the clustering checkpoints in this
-#       session (supplying `integrated_final` / `optimal_resolution`) and Step
-#       5.3B for `best_method` / `mixing_results`.
+#       session (supplying `integrated_final`, `optimal_resolution`,
+#       `best_method` and `best_method_scores`). Step 5.3B is not needed.
 
 
 # --- WHY THIS STEP EXISTS ---
@@ -142,8 +142,8 @@ integration_summary <- data.frame(
     integration_method = best_method,
     optimal_resolution = optimal_resolution,
     n_clusters = length(unique(integrated_final$seurat_clusters)),
-    mixing_score = mixing_results$mixing_score[mixing_results$method == best_method],
-    condition_separation = mixing_results$condition_separation[mixing_results$method == best_method]
+    mixing_score = best_method_scores$mixing_score,
+    condition_separation = best_method_scores$condition_separation
 )
 
 write.csv(integration_summary,

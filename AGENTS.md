@@ -191,7 +191,8 @@ File types follow a strict, readable scheme (lowercase snake_case everywhere):
   `03_integrated_rpca`, `04_integrated_harmony`, `05_integrated_fastmnn`,
   `06_clustered_final` (final clustered object from part-6.3),
   `07_clustering_metrics` (small list: reduction_final, resolutions,
-  optimal_resolution, resolution_comparison).
+  optimal_resolution, resolution_comparison, best_method,
+  best_method_scores).
   Extension is `.qs2` or `.rds` depending on `CHECKPOINT_FORMAT`; Part-5
   slugs are mapped by the named `CHECKPOINT_NAMES` vector in part-5.1, and
   the Part-6 pair (06/07) is read by part-6.3. Part-2 clean sample objects
@@ -252,7 +253,12 @@ into a prompt wholesale.
   with `cat("→ Saved:")`, and `6.5`'s stale `best_method` TODO removed. Fixed
   the underlying dependency bug: `part-5.3B`'s `ready()` now also requires
   `best_method`, so `6.5`/`6.6` (which both use it) get 5.3B properly
-  re-sourced rather than silently skipped. `6.6` now honours
+  re-sourced rather than silently skipped. (Superseded Dec 2026: `6.2B` now
+  saves `best_method` + `best_method_scores` in `07_clustering_metrics`, `6.3`
+  restores them, and `6.5`/`6.6` require only `6.3`, so they no longer reload
+  the five integrated objects or risk naming a different method than the
+  checkpoint's. Checkpoints written before this stop in `6.3` with a "re-run
+  6.2B" message.) `6.6` now honours
   `CHECKPOINT_FORMAT` for the final object extension (`integrated_clustered_seurat.qs2`/`.rds`)
   and wraps the save in `LOG_STEP`; no new analysis, plots, or filenames.
 - Guide citations restored and standardised: the `b1a7e0c` removal was

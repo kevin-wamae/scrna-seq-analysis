@@ -37,7 +37,9 @@ ensure_dependencies(step = "part-6.3-load-clustering-checkpoints.R")
 #       `clusters_res_*` columns AND `seurat_clusters` at the chosen
 #       resolution).
 #     - `07_clustering_metrics`  : `reduction_final`, `resolutions`,
-#       `optimal_resolution`, `resolution_comparison`.
+#       `optimal_resolution`, `resolution_comparison`, `best_method`, and
+#       `best_method_scores` (the winner's mixing/separation scores), so
+#       Steps 6.5 and 6.6 no longer need Step 5.3B.
 #
 #   This step loads both back into memory in seconds and restores the exact
 #   session state Step 6.2B left behind — so Steps 6.4, 6.5, and the final
@@ -94,6 +96,17 @@ reduction_final      <- checked_clusters$metrics$reduction_final
 resolutions          <- checked_clusters$metrics$resolutions
 optimal_resolution   <- checked_clusters$metrics$optimal_resolution
 resolution_comparison<- checked_clusters$metrics$resolution_comparison
+best_method          <- checked_clusters$metrics$best_method
+best_method_scores   <- checked_clusters$metrics$best_method_scores
+
+# Checkpoints written before `best_method` was saved lack these two fields.
+if (is.null(best_method) || is.null(best_method_scores)) {
+    rm(best_method, best_method_scores)
+    stop(
+        "07_clustering_metrics has no `best_method` / `best_method_scores`.",
+        "\nIt predates that change: re-run Step 6.2B once to rewrite it."
+    )
+}
 
 # `seurat_clusters` was saved at `optimal_resolution` in Step 6.2B; re-assert
 # it as the active identity in case the object carried a different Idents
@@ -119,7 +132,8 @@ cat(sprintf(
 # WHAT WE HAVE ACCOMPLISHED:
 #   We loaded both checkpoints (honouring `CHECKPOINT_FORMAT`) and restored
 #   `integrated_final`, `reduction_final`, `resolutions`,
-#   `optimal_resolution`, and `resolution_comparison` into the session,
+#   `optimal_resolution`, `resolution_comparison`, `best_method`, and
+#   `best_method_scores` into the session,
 #   re-asserting `seurat_clusters` as the active identity. Downstream steps
 #   now reach this state in seconds instead of re-running the heavy chain.
 #

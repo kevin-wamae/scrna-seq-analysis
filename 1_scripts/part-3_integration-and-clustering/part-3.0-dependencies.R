@@ -255,7 +255,9 @@ DEP_TABLE <- list(
         requires = c("part-3.1-load-libraries-and-configuration.R"),
         sentinel = c(
             "integrated_final", "reduction_final", "resolutions",
-            "optimal_resolution", "resolution_comparison"
+            "optimal_resolution", "resolution_comparison",
+            # Not `best_method`: Step 5.3B creates that too.
+            "best_method_scores"
         )
     ),
     "part-6.4-assess-cluster-quality-and-stability.R" = list(
@@ -268,7 +270,6 @@ DEP_TABLE <- list(
     "part-6.5-final-results-comprehensive-visualization.R" = list(
         requires = c(
             "part-3.1-load-libraries-and-configuration.R",
-            "part-5.3B-select-best-integration-method.R",
             "part-6.3-load-clustering-checkpoints.R"
         ),
         sentinel = c("p_final_integrated_clustered")
@@ -276,7 +277,6 @@ DEP_TABLE <- list(
     "part-6.6-save-clustered-and-integrated-data.R" = list(
         requires = c(
             "part-3.1-load-libraries-and-configuration.R",
-            "part-5.3B-select-best-integration-method.R",
             "part-6.3-load-clustering-checkpoints.R"
         ),
         sentinel = c("integration_summary")

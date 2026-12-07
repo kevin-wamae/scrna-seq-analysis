@@ -11,7 +11,8 @@
 #   • part-3.1-load-libraries-and-configuration.R — RUN_ID, LOG_STEP, and
 #     output-directory variables.
 #   • part-5.3B-select-best-integration-method.R — supplies `reduction_final`,
-#     used below to look up the matching integrated (pre-UMAP) embedding.
+#     used below to look up the matching integrated (pre-UMAP) embedding, and
+#     `best_method` / `mixing_results`, saved into the metrics checkpoint.
 #   • part-6.1-clustering-multiple-resolutions.R — supplies `integrated_final`
 #     with its `clusters_res_<res>` columns, and `resolutions`, the vector of
 #     resolutions scored below.
@@ -247,17 +248,31 @@ Idents(integrated_final) <- "seurat_clusters"
 #        `seurat_clusters` set to the chosen `optimal_resolution`.
 #     2. `07_clustering_metrics` — the small supporting objects needed to
 #        reconstruct the session: `reduction_final`, `resolutions`,
-#        `optimal_resolution`, and `resolution_comparison`. Kept as a
+#        `optimal_resolution`, `resolution_comparison`, plus `best_method`
+#        and `best_method_scores` (its row of `mixing_results`). Kept as a
 #        separate, light file so loading back from disk never requires
 #        re-reading a multi-GB object just to recover a few scalars.
 #
+#   Saving `best_method` here, beside the object it produced, is what lets
+#   Steps 6.5 and 6.6 skip Step 5.3B: they read the method from the same
+#   checkpoint as the object, so they can never name a different method than
+#   the one this object was built on (as a fresh 5.3B could, after an
+#   integration step is re-run).
+#
 #   Step 6.3 exists to load both back; with them on disk this script only
 #   ever needs to run once.
+best_method_scores <- mixing_results[
+    mixing_results$method == best_method,
+    c("method", "mixing_score", "condition_separation")
+]
+
 clustering_metrics <- list(
     reduction_final       = reduction_final,
     resolutions           = resolutions,
     optimal_resolution    = optimal_resolution,
-    resolution_comparison = resolution_comparison
+    resolution_comparison = resolution_comparison,
+    best_method           = best_method,
+    best_method_scores    = best_method_scores
 )
 
 if (CHECKPOINT_FORMAT == 1) {

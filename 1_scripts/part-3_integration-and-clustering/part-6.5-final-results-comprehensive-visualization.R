@@ -9,10 +9,10 @@
 #   • part-3.0-install-packages.R — packages for library() calls.
 #   • part-3.1-load-libraries-and-configuration.R — RUN_ID, PLOTS_CLUSTERING_DIR,
 #     and the shared `sample_colors` / `condition_colors` palettes used below.
-#   • part-5.3B-select-best-integration-method.R — supplies `best_method`, the
-#     integration method that produced the embedding, named in the panel title.
 #   • part-6.3-load-clustering-checkpoints.R — supplies `integrated_final` with
-#     `seurat_clusters` committed to `optimal_resolution`, plus `reduction_final`.
+#     `seurat_clusters` committed to `optimal_resolution`, plus `reduction_final`
+#     and `best_method` (the integration method that produced the embedding,
+#     named in the panel title), all from the same checkpoint.
 #   The dependency manager is always re-sourced here (base-R only, cheap) so
 #   the latest DEP_TABLE is loaded on every run; ensure_dependencies() does
 #   nothing if those objects are already in the environment, otherwise it
@@ -24,9 +24,9 @@ ensure_dependencies(step = "part-6.5-final-results-comprehensive-visualization.R
 
 # NOTE: Requires Step 6.3 to have loaded the clustering checkpoints in this
 #       session (that load is what supplies `integrated_final` with
-#       `seurat_clusters` set), and Step 5.3B for `best_method`. Both are wired
-#       into DEP_TABLE, so this script no longer needs Step 6.4 to have run
-#       first just to pick up `best_method`.
+#       `seurat_clusters` set, and `best_method`). Step 5.3B is no longer
+#       needed: re-running it would reload all five integrated objects just
+#       for one name, and could name a different method than the checkpoint's.
 
 
 # --- WHY THIS STEP EXISTS ---
