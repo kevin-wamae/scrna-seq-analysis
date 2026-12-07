@@ -199,6 +199,19 @@ File types follow a strict, readable scheme (lowercase snake_case everywhere):
   are `<sample_id>_qc_filtered.rds` in `filtered_data/<sample_id>/`.
 - After every save, log the path with `cat("→ Saved:", <path>, "\n")`.
 
+**11. Commit messages** — Conventional Commits, always with a body:
+- Subject: `<type>: <summary>`, lowercase, imperative, no full stop, about
+  72 characters at most. Types in use: `feat`, `fix`, `refactor`, `docs`,
+  `chore`.
+- One blank line, then a body wrapped at 72 characters, in one to three
+  short paragraphs: what was wrong or missing and its concrete effect, then
+  what changed now, naming the steps, objects and files (e.g. `part-5.3A`,
+  `condition_separation`, `integration_comparison_metrics.csv`).
+- For commentary or docs-only changes, say what did *not* change (objects,
+  outputs, plots, filenames, `DEP_TABLE` rows). When a commit closes a
+  `TASKS.md` item, say which (e.g. "TASKS.md item 2 ticked").
+- Model commits: `15f4bc2` (fix) and `350b622` (docs).
+
 ## Sensitive data
 
 **This repository contains no participant data.** The only inputs are public NCBI SRA
